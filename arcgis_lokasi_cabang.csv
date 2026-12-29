@@ -1,0 +1,17 @@
+id,nama_lokasi,kategori_wilayah,kota_kabupaten,provinsi,pulau,latitude,longitude
+1,Bogor,Jawa,Bogor,Jawa Barat,Jawa,-6.5971,106.8060
+2,Indramayu,Jawa,Indramayu,Jawa Barat,Jawa,-6.3276,108.3249
+3,Pati,Jawa,Pati,Jawa Tengah,Jawa,-6.7487,111.0379
+4,Mojokerto,Jawa,Mojokerto,Jawa Timur,Jawa,-7.4722,112.4336
+5,Sidoarjo,Jawa,Sidoarjo,Jawa Timur,Jawa,-7.4468,112.7183
+6,Pasuruan,Jawa,Pasuruan,Jawa Timur,Jawa,-7.6453,112.9075
+7,Bojonegoro,Jawa,Bojonegoro,Jawa Timur,Jawa,-7.1525,111.8869
+8,Sorong Papua,Luar Jawa,Sorong,Papua Barat Daya,Papua,-0.8762,131.2558
+9,Palu Sulawesi,Luar Jawa,Palu,Sulawesi Tengah,Sulawesi,-0.8986,119.8506
+10,Balikpapan Kalimantan,Luar Jawa,Balikpapan,Kalimantan Timur,Kalimantan,-1.2654,116.8312
+11,Samarinda Kalimantan,Luar Jawa,Samarinda,Kalimantan Timur,Kalimantan,-0.5022,117.1537
+12,Pangkalanbun Kalimantan,Luar Jawa,Pangkalan Bun,Kalimantan Tengah,Kalimantan,-2.6832,111.6267
+13,Pangkal Pinang Kepulauan Riau,Luar Jawa,Pangkal Pinang,Kepulauan Bangka Belitung,Sumatra,-2.1291,106.1096
+14,Bandar Lampung,Luar Jawa,Bandar Lampung,Lampung,Sumatra,-5.4292,105.2610
+15,Lampung Utara,Luar Jawa,Kotabumi,Lampung,Sumatra,-4.8250,104.8817
+16,Tulang Bawang Lampung,Luar Jawa,Menggala,Lampung,Sumatra,-4.4819,105.2280

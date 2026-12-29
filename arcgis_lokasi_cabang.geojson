@@ -1,0 +1,246 @@
+{
+  "type": "FeatureCollection",
+  "name": "arcgis_lokasi_cabang",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nama_lokasi": "Bogor",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Bogor",
+        "provinsi": "Jawa Barat",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8060, -6.5971]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nama_lokasi": "Indramayu",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Indramayu",
+        "provinsi": "Jawa Barat",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [108.3249, -6.3276]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nama_lokasi": "Pati",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Pati",
+        "provinsi": "Jawa Tengah",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.0379, -6.7487]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nama_lokasi": "Mojokerto",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Mojokerto",
+        "provinsi": "Jawa Timur",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [112.4336, -7.4722]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nama_lokasi": "Sidoarjo",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Sidoarjo",
+        "provinsi": "Jawa Timur",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [112.7183, -7.4468]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "nama_lokasi": "Pasuruan",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Pasuruan",
+        "provinsi": "Jawa Timur",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [112.9075, -7.6453]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "nama_lokasi": "Bojonegoro",
+        "kategori_wilayah": "Jawa",
+        "kota_kabupaten": "Bojonegoro",
+        "provinsi": "Jawa Timur",
+        "pulau": "Jawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.8869, -7.1525]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "nama_lokasi": "Sorong Papua",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Sorong",
+        "provinsi": "Papua Barat Daya",
+        "pulau": "Papua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [131.2558, -0.8762]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "nama_lokasi": "Palu Sulawesi",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Palu",
+        "provinsi": "Sulawesi Tengah",
+        "pulau": "Sulawesi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [119.8506, -0.8986]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "nama_lokasi": "Balikpapan Kalimantan",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Balikpapan",
+        "provinsi": "Kalimantan Timur",
+        "pulau": "Kalimantan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [116.8312, -1.2654]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "nama_lokasi": "Samarinda Kalimantan",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Samarinda",
+        "provinsi": "Kalimantan Timur",
+        "pulau": "Kalimantan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [117.1537, -0.5022]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "nama_lokasi": "Pangkalanbun Kalimantan",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Pangkalan Bun",
+        "provinsi": "Kalimantan Tengah",
+        "pulau": "Kalimantan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.6267, -2.6832]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "nama_lokasi": "Pangkal Pinang Kepulauan Riau",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Pangkal Pinang",
+        "provinsi": "Kepulauan Bangka Belitung",
+        "pulau": "Sumatra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.1096, -2.1291]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "nama_lokasi": "Bandar Lampung",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Bandar Lampung",
+        "provinsi": "Lampung",
+        "pulau": "Sumatra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.2610, -5.4292]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "nama_lokasi": "Lampung Utara",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Kotabumi",
+        "provinsi": "Lampung",
+        "pulau": "Sumatra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [104.8817, -4.8250]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "nama_lokasi": "Tulang Bawang Lampung",
+        "kategori_wilayah": "Luar Jawa",
+        "kota_kabupaten": "Menggala",
+        "provinsi": "Lampung",
+        "pulau": "Sumatra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.2280, -4.4819]
+      }
+    }
+  ]
+}

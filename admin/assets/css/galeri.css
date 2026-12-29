@@ -1,0 +1,119 @@
+/* ===== GALERI PAGE STYLES ===== */
+
+/* Galeri table column widths */
+.galeri-table th:nth-child(1),
+.galeri-table td:nth-child(1) { width: 50px; text-align: center; }
+
+.galeri-table th:nth-child(2),
+.galeri-table td:nth-child(2) { width: 70px; }
+
+.galeri-table th:nth-child(3),
+.galeri-table td:nth-child(3) { width: 200px; }
+
+.galeri-table th:nth-child(4),
+.galeri-table td:nth-child(4) { width: auto; }
+
+.galeri-table th:nth-child(5),
+.galeri-table td:nth-child(5) { width: 90px; text-align: center; }
+
+.galeri-table th:nth-child(6),
+.galeri-table td:nth-child(6) { width: 100px; text-align: center; }
+
+/* Alert messages */
+.alert-success,
+.alert-error {
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.alert-success {
+    background: rgba(0, 184, 148, 0.12);
+    border: 1px solid rgba(0, 184, 148, 0.3);
+    color: #00b894;
+}
+
+.alert-error {
+    background: rgba(214, 48, 49, 0.1);
+    border: 1px solid rgba(214, 48, 49, 0.25);
+    color: #d63031;
+}
+
+/* Action buttons in table */
+.btn-action {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: rgba(9, 132, 227, 0.15);
+    color: #0984e3;
+}
+
+.btn-edit:hover {
+    background: #0984e3;
+    color: #fff;
+}
+
+.btn-delete {
+    background: rgba(214, 48, 49, 0.15);
+    color: #d63031;
+}
+
+.btn-delete:hover {
+    background: #d63031;
+    color: #fff;
+}
+
+/* Delete image button in edit form */
+.btn-delete-img {
+    background: rgba(214, 48, 49, 0.12);
+    color: #d63031;
+    border: 1px solid rgba(214, 48, 49, 0.3);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-delete-img:hover {
+    background: #d63031;
+    color: #fff;
+}
+
+/* Image upload box */
+.image-upload-box {
+    border: 2px dashed #2a2d40;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.image-upload-box:hover {
+    border-color: #d63031;
+}

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Persebaran Produk Labuna</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --bg: #fff8f8;
+      --panel: #ffffff;
+      --panel-2: #ffe9ea;
+      --ink: #3a1616;
+      --muted: #7c5a5d;
+      --accent: #ef4444;
+      --accent-soft: #ffe1e1;
+      --jawa: #ef4444;
+      --luar-jawa: #b91c1c;
+      --line: #f2c7ca;
+      --line-soft: #e7b1b6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 35%),
+        radial-gradient(circle at 100% 0%, #ffe1e4 0%, rgba(255, 225, 228, 0) 42%),
+        linear-gradient(160deg, #fffdfd 0%, #fff2f3 55%, #ffe7e9 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 22px;
+    }
+
+    .panel {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 246, 234, 0.96) 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(185, 28, 28, 0.14);
+      animation: panelIn 700ms ease-out both;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0) 42%),
+        linear-gradient(120deg, rgba(255, 250, 250, 0.96) 0%, rgba(255, 239, 241, 0.96) 100%);
+    }
+
+    .title {
+      margin: 0;
+      font-family: "DM Serif Display", serif;
+      font-size: 38px;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: #3f1719;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 640px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #991b1b;
+      background: linear-gradient(90deg, rgba(255, 228, 230, 0.9) 0%, rgba(255, 241, 242, 0.9) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #f2c2c7;
+      background: #fff9fa;
+      color: #8b3a40;
+      box-shadow: 0 8px 16px rgba(185, 28, 28, 0.1);
+    }
+
+    .chip .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .dot-jawa { background: var(--jawa); }
+    .dot-luar-jawa { background: var(--luar-jawa); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 22px 8px;
+      background: linear-gradient(180deg, rgba(255, 237, 239, 0.95) 0%, rgba(255, 250, 250, 0.7) 100%);
+    }
+
+    .stat-card {
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.96) 100%);
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.1);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #8f6167;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      margin-top: 5px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #4d1f24;
+      line-height: 1;
+    }
+
+    .stat-value.jawa { color: var(--jawa); }
+    .stat-value.luar-jawa { color: var(--luar-jawa); }
+
+    .map-shell {
+      padding: 0 14px 14px;
+    }
+
+    #map {
+      width: 100%;
+      height: 71vh;
+      min-height: 450px;
+      border-radius: 16px;
+      border: 1px solid #e8b8bd;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 14px 30px rgba(185, 28, 28, 0.14);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      border: 1px solid #efb8bd;
+      background: #fff8f8;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .leaflet-popup-content {
+      margin: 11px 13px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #3b2f22;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .leaflet-popup-tip {
+      background: #fff8f8;
+    }
+
+    .leaflet-control-zoom {
+      border: 0;
+      box-shadow: 0 10px 20px rgba(185, 28, 28, 0.18);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .leaflet-control-zoom a {
+      background: #fff8f9;
+      color: #8b2d2d;
+      border-bottom: 1px solid #efbcc1;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .leaflet-control-zoom a:hover {
+      background: var(--accent);
+      color: #fff8f9;
+    }
+
+    .legend {
+      min-width: 208px;
+      background: linear-gradient(170deg, rgba(255, 252, 252, 0.96) 0%, rgba(255, 240, 242, 0.96) 100%);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #efc1c5;
+      box-shadow: 0 12px 24px rgba(185, 28, 28, 0.16);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .legend .title-legend {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .legend .subtitle-legend {
+      font-size: 11px;
+      color: #8b6166;
+      margin-bottom: 8px;
+    }
+
+    .legend .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #fff6f7;
+    }
+
+    .legend .row:first-of-type { margin-top: 6px; }
+
+    .legend .label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6d2d33;
+      font-weight: 600;
+    }
+
+    .legend .count {
+      color: #8f1f1f;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: right;
+    }
+
+    .legend .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      box-shadow: 0 0 0 1px rgba(127, 29, 29, 0.26);
+    }
+
+    .footer {
+      padding: 12px 22px 18px;
+      color: #815d63;
+      font-size: 13px;
+      font-weight: 500;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 240, 242, 0.85);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px; }
+      .title { font-size: 30px; }
+      .subtitle { font-size: 13px; }
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 14px 6px;
+      }
+      .map-shell {
+        padding: 0 8px 10px;
+      }
+      #map { height: 68vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div class="header">
+        <div>
+          <h1 class="title">Peta Persebaran Produk Labuna</h1>
+          <p class="subtitle">Visualisasi titik persebaran produk Labuna di Pulau Jawa dan luar Pulau Jawa</p>
+          <span class="header-badge">Labuna Nusantara • Geospatial Deck</span>
+        </div>
+        <div class="chips">
+          <span class="chip"><span class="dot dot-jawa"></span>Pulau Jawa</span>
+          <span class="chip"><span class="dot dot-luar-jawa"></span>Luar Pulau Jawa</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Titik</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pulau Jawa</div>
+          <div class="stat-value jawa" id="stat-jawa">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Luar Pulau Jawa</div>
+          <div class="stat-value luar-jawa" id="stat-luar-jawa">0</div>
+        </div>
+      </div>
+
+      <div class="map-shell">
+        <div id="map"></div>
+      </div>
+
+      <div class="footer" id="summary">Memuat data lokasi...</div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const map = L.map("map", {
+      zoomControl: true,
+      minZoom: 4
+    });
+
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    });
+
+    const styles = {
+      "Jawa": { color: "#ef4444", fillColor: "#ef4444" },
+      "Luar Jawa": { color: "#b91c1c", fillColor: "#b91c1c" }
+    };
+
+    let legendCountJawa = 0;
+    let legendCountLuarJawa = 0;
+    let legendCountTotal = 0;
+
+    function markerStyle(feature) {
+      const kategori = feature.properties.kategori_wilayah;
+      const palette = styles[kategori] || { color: "#334155", fillColor: "#334155" };
+      return {
+        radius: 10,
+        color: "#ffffff",
+        weight: 2.8,
+        fillColor: palette.fillColor,
+        fillOpacity: 0.92
+      };
+    }
+
+    function popupContent(props) {
+      return [
+        "<strong>" + props.nama_lokasi + "</strong>",
+        "Kategori: " + props.kategori_wilayah,
+        "Kota/Kab: " + props.kota_kabupaten,
+        "Provinsi: " + props.provinsi,
+        "Pulau: " + props.pulau
+      ].join("<br>");
+    }
+
+    fetch("api/persebaran_geojson.php")
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error("Gagal memuat data persebaran (" + res.status + ")");
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.features)) {
+          throw new Error("Format data persebaran tidak valid");
+        }
+
+        if (data.features.length === 0) {
+          map.setView([-2.5, 118], 4);
+          osmLayer.addTo(map);
+          updateLegendCounts();
+          document.getElementById("summary").textContent =
+            "Belum ada titik persebaran yang tersimpan di database.";
+          return;
+        }
+
+        const layer = L.geoJSON(data, {
+          pointToLayer: function (feature, latlng) {
+            return L.circleMarker(latlng, markerStyle(feature));
+          },
+          onEachFeature: function (feature, lyr) {
+            lyr.bindPopup(popupContent(feature.properties));
+            lyr.on("mouseover", function () {
+              lyr.setStyle({ radius: 12, weight: 3.2, fillOpacity: 1 });
+            });
+            lyr.on("mouseout", function () {
+              lyr.setStyle({ radius: 10, weight: 2.8, fillOpacity: 0.92 });
+            });
+          }
+        }).addTo(map);
+
+        const bounds = layer.getBounds();
+        if (bounds.isValid()) {
+          map.fitBounds(bounds, { padding: [30, 30] });
+        } else {
+          map.setView([-2.5, 118], 4);
+        }
+        osmLayer.addTo(map);
+
+        const total = data.features.length;
+        const countJawa = data.features.filter(function (f) {
+          return f.properties.kategori_wilayah === "Jawa";
+        }).length;
+        const countLuarJawa = total - countJawa;
+
+        legendCountTotal = total;
+        legendCountJawa = countJawa;
+        legendCountLuarJawa = countLuarJawa;
+        updateLegendCounts();
+
+        document.getElementById("summary").textContent =
+          "Total " + total + " titik persebaran. Pulau Jawa: " + countJawa + " titik, luar Pulau Jawa: " + countLuarJawa + " titik.";
+      })
+      .catch(function (err) {
+        map.setView([-2.5, 118], 4);
+        osmLayer.addTo(map);
+        document.getElementById("summary").textContent =
+          "Terjadi kendala saat memuat peta: " + err.message;
+      });
+
+    function updateLegendCounts() {
+      const totalNode = document.getElementById("stat-total");
+      const topJawaNode = document.getElementById("stat-jawa");
+      const topLuarJawaNode = document.getElementById("stat-luar-jawa");
+      const jawaNode = document.getElementById("count-jawa");
+      const luarJawaNode = document.getElementById("count-luar-jawa");
+      if (totalNode) {
+        totalNode.textContent = String(legendCountTotal);
+      }
+      if (topJawaNode) {
+        topJawaNode.textContent = String(legendCountJawa);
+      }
+      if (topLuarJawaNode) {
+        topLuarJawaNode.textContent = String(legendCountLuarJawa);
+      }
+      if (jawaNode) {
+        jawaNode.textContent = String(legendCountJawa);
+      }
+      if (luarJawaNode) {
+        luarJawaNode.textContent = String(legendCountLuarJawa);
+      }
+    }
+
+    const legend = L.control({ position: "bottomright" });
+    legend.onAdd = function () {
+      const div = L.DomUtil.create("div", "legend");
+      div.innerHTML =
+        "<div class='title-legend'>Legenda Persebaran</div>" +
+        "<div class='subtitle-legend'>Kategori wilayah distribusi produk</div>" +
+        "<div class='row'><div class='label'><span class='swatch' style='background:#ef4444'></span>Pulau Jawa</div><span class='count' id='count-jawa'>0</span></div>" +
+        "<div class='row'><div class='label'><span class='swatch' style='background:#b91c1c'></span>Luar Pulau Jawa</div><span class='count' id='count-luar-jawa'>0</span></div>";
+      return div;
+    };
+    legend.addTo(map);
+  </script>
+</body>
+</html>

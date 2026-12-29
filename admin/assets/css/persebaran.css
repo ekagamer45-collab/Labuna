@@ -1,0 +1,453 @@
+.persebaran-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 5px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 45px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.showing-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+.showing-box select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+}
+
+.btn-add {
+    background: #d63031;
+    color: #fff;
+    border: none;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    box-shadow: 0 4px 15px rgba(214, 48, 49, 0.2);
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background: #b32526;
+    transform: translateY(-2px);
+}
+
+/* Map Card */
+.map-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    height: 540px;
+    min-height: 540px;
+    flex: 0 0 auto;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    z-index: 1;
+}
+
+/* Dark Table Section */
+.table-container {
+    background: #1a1c2e;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.persebaran-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+    table-layout: fixed;
+}
+
+.persebaran-table thead tr {
+    background: #1a1c2e;
+    border-bottom: 2px solid #2a2d40;
+}
+
+.persebaran-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #fff;
+    border: none;
+}
+
+.persebaran-table th:last-child {
+    border-right: none;
+}
+
+.persebaran-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #2a2d40;
+    border-right: 1px solid #2a2d40;
+    font-size: 13px;
+    vertical-align: middle;
+    height: 72px;
+    box-sizing: border-box;
+}
+
+.persebaran-table td:last-child {
+    border-right: none;
+}
+
+.persebaran-table tbody tr {
+    transition: background 0.2s;
+}
+
+.persebaran-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.persebaran-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.persebaran-table th:nth-child(1),
+.persebaran-table td:nth-child(1) {
+    width: 60px;
+    text-align: center;
+}
+
+.persebaran-table th:nth-child(3),
+.persebaran-table td:nth-child(3) {
+    text-align: center;
+    width: 170px;
+}
+
+.persebaran-table th:nth-child(4),
+.persebaran-table td:nth-child(4) {
+    width: 240px;
+}
+
+.persebaran-table th:nth-child(5),
+.persebaran-table td:nth-child(5) {
+    text-align: center;
+    width: 120px;
+}
+
+.font-bold {
+    font-weight: 600;
+    color: #fff;
+}
+
+.text-muted {
+    color: #9aa0b4;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(39, 174, 96, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+/* List Actions */
+.action-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-edit, .btn-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-edit { color: #3498db; }
+.btn-delete { color: #e74c3c; }
+.btn-edit:hover { background: rgba(116, 185, 255, 0.2); color: #74b9ff; }
+.btn-delete:hover { background: rgba(255, 118, 117, 0.2); color: #ff7675; }
+
+/* --- ADD LOCATION STYLES --- */
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cancel {
+    background: #fff;
+    color: #1a1c2e;
+    border: 1px solid #e2e8f0;
+    padding: 10px 25px;
+    border-radius: 10px;
+    text-decoration: none; /* Removed underline */
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-save-loc {
+    background: #d63031;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover { background: #f8fafc; }
+.btn-save-loc:hover { background: #b32d2d; transform: translateY(-2px); }
+
+.add-location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.map-picker-card, .form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.map-picker-card h3, .form-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1c2e;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    width: 100%;
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+#map-picker {
+    width: 100%;
+    height: 100%;
+}
+
+.map-hint {
+    font-size: 12px;
+    color: #d63031;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1c2e;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #f1f5f9;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #d63031;
+    background: #fff;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-banner {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.info-banner i {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.info-banner span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Custom Leaflet Marker */
+.leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.leaflet-popup-content b {
+    color: #d63031;
+}
+
+@media (max-width: 992px) {
+    .header-section,
+    .toolbar-right,
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-card {
+        height: 420px;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .persebaran-table {
+        min-width: 840px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-section {
+        gap: 12px;
+    }
+
+    .persebaran-container {
+        gap: 16px;
+    }
+
+    .btn-add,
+    .btn-cancel,
+    .btn-save-loc {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .map-picker-card,
+    .form-card {
+        padding: 20px;
+    }
+
+    .map-card {
+        height: 360px;
+    }
+
+    .map-container {
+        height: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .persebaran-table {
+        min-width: 760px;
+    }
+
+    .header-text h1 {
+        font-size: 22px;
+    }
+
+    .header-text p {
+        font-size: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

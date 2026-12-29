@@ -1,0 +1,33 @@
+# ==============================================================================
+# PT Labuna Jaring Nusantara - Git Ignore Rules
+# ==============================================================================
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.qodo/
+.vscode/
+.VSCodeCounter/
+.idea/
+
+# Kredensial & Konfigurasi Sensitif (TETAP AMAN DI LOKAL, TIDAK TER-PUSH KE GIT)
+admin/config/database.php
+.env
+.env.*
+*.env
+
+# Backup & Dump Database (Menghindari kebocoran data user, email & hash password)
+*.sql
+!database_schema.example.sql
+
+# Local Environment, Log, & Cache
+*.log
+*.tmp
+*.bak
+error_log
+
+# Upload Folder Hasil Runtime
+admin/assets/uploads/
+img/uploads/
+galeryimg/uploads/
